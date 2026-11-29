@@ -2,6 +2,13 @@
 
 NOTE: This documentation was generated with the assistance of AI. Please report any inaccuracies.
 
+== 1.2.0
+
+* ⬆️ Updated `irurueta-android-glutils` to 1.2.0 and Material Components to 1.14.0.
+* ⬆️ Built with Android Gradle Plugin 9.5.3, Gradle 9.9.3 and Kotlin 2.4.21.
+* ⬆️ The sample app uses the Compose BOM 2026.11.01 and compiles against API 37.1; the library still compiles
+  against API 36.
+
 == 1.1.8
 
 * 📝 New documentation site, with usage guides and code examples.
