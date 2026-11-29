@@ -23,8 +23,8 @@ android {
         applicationId = "com.irurueta.android.gl.cube.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.2.0-SNAPSHOT"
+        versionCode = 8
+        versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
