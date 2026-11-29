@@ -31,6 +31,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(AndroidJUnit4::class)
 class CubeTextureViewTest {
@@ -43,9 +44,22 @@ class CubeTextureViewTest {
 
     @Before
     fun setUp() {
+        val surfaceChanges = AtomicInteger()
         rule.scenario.onActivity { activity ->
             this.activity = activity
-            view = activity.findViewById(R.id.cube_texture_view_test)
+            val view = activity.findViewById<CubeTextureView>(R.id.cube_texture_view_test)
+            view.onSurfaceChangedListener = object : CubeTextureView.OnSurfaceChangedListener {
+                override fun onSurfaceChanged(width: Int, height: Int) {
+                    surfaceChanges.incrementAndGet()
+                }
+            }
+            this.view = view
+        }
+
+        waitForSurfaceToSettle(surfaceChanges)
+
+        UiThreadStatement.runOnUiThread {
+            view?.onSurfaceChangedListener = null
         }
     }
 
@@ -801,10 +815,47 @@ class CubeTextureViewTest {
         Thread.sleep(SLEEP)
     }
 
+    /**
+     * Waits until the GL surface is available and has stopped changing size.
+     *
+     * Every surface change makes the renderer start from a new camera converter on the GL thread, which discards
+     * a camera set just before it. On a slow emulator a late surface change could land between a test setting the
+     * camera and reading it back.
+     */
+    private fun waitForSurfaceToSettle(surfaceChanges: AtomicInteger) {
+        val view = this.view ?: return fail()
+        val deadline = System.currentTimeMillis() + SURFACE_TIMEOUT
+        var lastCount = surfaceChanges.get()
+        var quietSince = System.currentTimeMillis()
+        while (System.currentTimeMillis() < deadline) {
+            Thread.sleep(SURFACE_POLL)
+            val count = surfaceChanges.get()
+            val now = System.currentTimeMillis()
+            if (count != lastCount || !view.isAvailable || view.width == 0 || view.height == 0) {
+                lastCount = count
+                quietSince = now
+            } else if (now - quietSince >= SURFACE_QUIET) {
+                return
+            }
+        }
+        fail("GL surface did not settle")
+    }
+
     private fun initializeCamera(view: CubeTextureView) {
         val camera = createCamera(view)
-        UiThreadStatement.runOnUiThread {
-            view.camera = camera
+        // retried in case the surface is still not initialized, or changes right after the camera is set
+        for (attempt in 1..CAMERA_ATTEMPTS) {
+            try {
+                UiThreadStatement.runOnUiThread {
+                    view.camera = camera
+                }
+            } catch (_: IllegalStateException) {
+                // surface not initialized yet
+            }
+            if (view.camera === camera) {
+                break
+            }
+            Thread.sleep(SURFACE_POLL)
         }
 
         assertSame(camera, view.camera)
@@ -822,6 +873,10 @@ class CubeTextureViewTest {
 
     private companion object {
         const val SLEEP = 500L
+        const val SURFACE_TIMEOUT = 10_000L
+        const val SURFACE_QUIET = 300L
+        const val SURFACE_POLL = 50L
+        const val CAMERA_ATTEMPTS = 20
 
         private fun createProjectionMatrix(): FloatArray {
             // Pixel 2 device has the following projection matrix
