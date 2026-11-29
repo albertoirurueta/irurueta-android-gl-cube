@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Updated `irurueta-android-glutils` to 1.2.0.
+- Upgraded build toolchain to Android Gradle Plugin 9.5.3 and Gradle 9.9.3.
+- Updated Robolectric to 4.18.1 and, in the sample app, the Compose BOM to 2026.11.01 (the sample app now compiles
+  against API 37.1; the library still compiles against API 36).
+
 ## [1.1.8] - 2026-11-20
 
 ### Added
