@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-11-29
+
+### Changed
+
+- Updated `irurueta-android-glutils` to 1.2.0.
+- Upgraded build toolchain to Android Gradle Plugin 9.5.3, Gradle 9.9.3 and Kotlin 2.4.21.
+- Updated Material Components to 1.14.0.
+- Updated Robolectric to 4.18.1 and, in the sample app, the Compose BOM to 2026.11.01 (the sample app now compiles
+  against API 37.1; the library still compiles against API 36).
+
 ## [1.1.8] - 2026-11-20
 
 ### Added
@@ -87,7 +97,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   matrices.
 - Demo app.
 
-[Unreleased]: https://github.com/albertoirurueta/irurueta-android-gl-cube/compare/1.1.8...HEAD
+[Unreleased]: https://github.com/albertoirurueta/irurueta-android-gl-cube/compare/1.2.0...HEAD
+[1.2.0]: https://github.com/albertoirurueta/irurueta-android-gl-cube/compare/1.1.8...1.2.0
 [1.1.8]: https://github.com/albertoirurueta/irurueta-android-gl-cube/compare/1.1.7...1.1.8
 [1.1.7]: https://github.com/albertoirurueta/irurueta-android-gl-cube/compare/1.1.6...1.1.7
 [1.1.6]: https://github.com/albertoirurueta/irurueta-android-gl-cube/compare/1.1.5...1.1.6

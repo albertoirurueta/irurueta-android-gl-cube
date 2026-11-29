@@ -12,14 +12,19 @@ plugins {
 
 android {
     namespace = "com.irurueta.android.gl.cube.app"
-    compileSdk = 36
+    // Compose BOM 2026.11.01 (Compose 1.13, Material3 1.5) requires compiling against API 37.1 or later
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.irurueta.android.gl.cube.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 7
-        versionName = "1.1.8"
+        versionCode = 8
+        versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -82,7 +87,7 @@ sonar {
         property("sonar.sources", "src/main/java")
         property("sonar.exclusions", "**/*Test*/**,*.json,'**/*test*/**,**/.gradle/**,**/R.class")
 
-        val libraries = project.android.sdkDirectory.path + "/platforms/android-36/android.jar"
+        val libraries = project.android.sdkDirectory.path + "/platforms/android-37.1/android.jar"
         property("sonar.libraries", libraries)
         property("sonar.java.libraries", libraries)
         property("sonar.java.test.libraries", libraries)
